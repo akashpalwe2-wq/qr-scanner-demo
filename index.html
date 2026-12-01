@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Scanner Demo</title>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1220;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+#reader {
+    width: 100%;
+    max-width: 450px;
+    margin: auto;
+    background: #131e30;
+}
+#result {
+    padding: 20px;
+    color: #60a5fa;
+    overflow-wrap: anywhere;
+}
+button {
+    padding: 12px;
+    border-radius: 8px;
+}
+</style>
+</head>
+<body>
+<h1>QR Scanner Demo</h1>
+<p>Fictional QR testing only</p>
+<div id="reader"></div>
+<p id="result">Waiting for scan...</p>
+<script>
+const examples = {
+    "DEMO-001": "Example A",
+    "DEMO-002": "Example B",
+    "DEMO-003": "Example C"
+};
+
+const scanner = new Html5QrcodeScanner(
+    "reader",
+    { fps: 10, qrbox: 220 },
+    false
+);
+
+scanner.render(function(value) {
+    document.getElementById("result").textContent =
+        Object.hasOwn(examples, value)
+        ? "Recognized: " + examples[value]
+        : "Invalid demo QR code";
+}, function() {});
+</script>
+</body>
+</html>
